@@ -6,8 +6,11 @@
 <body>
 
     <h1>Welcome {{ name }}</h1>
-
-    <p> Role : {{ role }}</p>
+{%if is_admin %}
+    <p>  You have administrator access.</p>
+{% else %}
+    <p> You have normal user access.</p>
+{% endif %}
 
     <p> Department : {{department}}</p>
 
