@@ -4,7 +4,7 @@
     <title>My First Django Website</title>
 </head>
 <body>
-
+{% comment %} 
     <h1>Welcome {{ name }}</h1>
 {%if is_admin %}
     <p>  You have administrator access.</p>
@@ -12,7 +12,13 @@
     <p> You have normal user access.</p>
 {% endif %}
 
-    <p> Department : {{department}}</p>
+    <p> Department : {{department}}</p> {% endcomment %}
+<h2>Available IT Services</h2>
 
+<ul>
+    {for service in services}
+        <li>{{ service }}
+    {% endfor %}
+</ul>
 </body>
 </html>
