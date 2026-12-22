@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Asset
 
 # def home(request):
 #     context = {
@@ -9,17 +10,24 @@ from django.http import HttpResponse
 #     }
 #     return render(request,'home/index.html',context)
 
-def home(request):
-    services =[
-        'Network Support',
-        'Printer Support',
-        'Software Installation',
-        'Computer Maintenance'
+# def home(request):
+#     services =[
+#         'Network Support',
+#         'Printer Support',
+#         'Software Installation',
+#         'Computer Maintenance'
 
-    ]
-    context = {
-        'services':services
-    }
+#     ]
+#     context = {
+#         'services':services
+#     }
 
-    return render(request,'home/index.html',context)
+#     return render(request,'home/index.html',context)
 # Create your views here.
+def home(requests):
+    assets = Asset.object.all()
+    context ={
+        'assets':assets
+    }
+    return(requests,'home/index.html',context)
+
