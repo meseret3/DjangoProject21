@@ -41,6 +41,7 @@
             <th>Serial Number</th>
             <th>Category</th>
             <th>Status</th>
+            
         </tr>
 
         {% for asset in assets %}
@@ -51,6 +52,7 @@
             <td>{{ asset.category }}</td>
             <td>{{ asset.status }}</td>
         </tr>
+        <p> Total Number : {{CA}}</p>
 
         {% empty %}
 

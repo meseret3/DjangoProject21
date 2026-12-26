@@ -26,8 +26,10 @@ from .models import Asset
 # Create your views here.
 def home(request):
     assets = Asset.objects.all()
+    countA = Asset.objects.count()
     context ={
         'assets':assets,
+        'CA':countA,
     }
     return render(request,'home/index.html',context)
 
