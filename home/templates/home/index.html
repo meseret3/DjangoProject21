@@ -15,7 +15,7 @@
     <p> Department : {{department}}</p> {% endcomment %}
 <h2>Available IT Services</h2>
 
-<ul>
+{% comment %} <ul>
     {%if is_admin%}
         <p>  You have administrator access.</p>
     {%else%}
@@ -25,6 +25,50 @@
     {% for service in services %}
         <li>{{ service }}
     {% endfor %}
-</ul>
+</ul> {% endcomment %}
+
+ 
+<body>
+
+    <h1>IT Asset Management</h1>
+
+    <h2>Registered Assets</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Name</th>
+            <th>Serial Number</th>
+            <th>Category</th>
+            <th>Status</th>
+        </tr>
+
+        {% for asset in assets %}
+
+        <tr>
+            <td>{{ asset.name }}</td>
+            <td>{{ asset.serial_number }}</td>
+            <td>{{ asset.category }}</td>
+            <td>{{ asset.status }}</td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="4">No assets have been registered.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
+
+
+
+
+
+
 </body>
 </html>

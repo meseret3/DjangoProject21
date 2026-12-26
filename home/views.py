@@ -24,10 +24,10 @@ from .models import Asset
 
 #     return render(request,'home/index.html',context)
 # Create your views here.
-def home(requests):
-    assets = Asset.object.all()
+def home(request):
+    assets = Asset.objects.all()
     context ={
-        'assets':assets
+        'assets':assets,
     }
-    return(requests,'home/index.html',context)
+    return render(request,'home/index.html',context)
 
