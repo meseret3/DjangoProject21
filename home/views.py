@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.http import HttpResponse
 from .models import Asset
+from .forms import AssetForm
 
 # def home(request):
 #     context = {
@@ -33,3 +34,12 @@ def home(request):
     }
     return render(request,'home/index.html',context)
 
+def add_asset(request):
+    if request.method=='POST':
+        form = AssetForm(request.post)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form=AssetForm
+    return render(request,'home/add_asset.html',{'form':form})
