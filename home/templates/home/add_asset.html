@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Asset</title>
+</head>
+<body>
+
+    <h1>Add New Asset</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Asset</button>
+
+    </form>
+
+    <a href="{% url 'home' %}">Back to Assets</a>
+
+</body>
+</html>
