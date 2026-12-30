@@ -36,7 +36,7 @@ def home(request):
 
 def add_asset(request):
     if request.method=='POST':
-        form = AssetForm(request.post)
+        form = AssetForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect('home')
