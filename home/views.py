@@ -63,3 +63,17 @@ def edit_asset(request, id):
         'home/edit_asset.html',
         {'form': form, 'asset': asset}
     )
+
+def delete_asset(request, id):
+
+    asset = Asset.objects.get(id=id)
+
+    if request.method == 'POST':
+        asset.delete()
+        return redirect('home')
+
+    return render(
+        request,
+        'home/delete_asset.html',
+        {'asset': asset}
+    )
