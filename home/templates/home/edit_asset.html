@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Asset</title>
+</head>
+<body>
+
+    <h1>Edit Asset: {{ asset.name }}</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Asset</button>
+
+    </form>
+
+    <a href="{% url 'home' %}">Cancel</a>
+
+</body>
+</html>
