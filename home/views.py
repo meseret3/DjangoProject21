@@ -43,3 +43,23 @@ def add_asset(request):
     else:
         form=AssetForm
     return render(request,'home/add_asset.html',{'form':form})
+
+def edit_asset(request, id):
+
+    asset = Asset.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = AssetForm(request.POST, instance=asset)
+
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+
+    else:
+        form = AssetForm(instance=asset)
+
+    return render(
+        request,
+        'home/edit_asset.html',
+        {'form': form, 'asset': asset}
+    )
